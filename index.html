@@ -101,7 +101,16 @@ button.dg.arm{background:var(--danger);color:var(--card);border-color:var(--dang
   box-shadow:0 0 8px var(--ac-soft);pointer-events:none
 }
 
-mark{background:var(--mark);color:inherit;border-radius:3px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.code pre mark{color:#17212b;font-weight:600}
+mark.cur-hit{outline:2px solid var(--ac);box-shadow:0 0 0 2px var(--ac-soft)}
+.find-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:var(--ac-soft);border:1px solid var(--ac);border-radius:10px;
+  padding:7px 11px;margin-bottom:14px;font-size:12.5px;color:var(--ink)
+}
+.find-bar-acts{display:flex;align-items:center;gap:5px}
+.find-bar button{padding:3px 9px;font-size:12px;border-radius:7px;background:var(--card)}
 
 /* Thanh đầu trang bên phải (.mh) ghim cố định không dịch chuyển */
 .mh{
@@ -230,59 +239,115 @@ h2{font-size:15px;margin:0 0 10px;font-weight:600}
   .item-thumb{width:46px;height:46px}
 }
 
-/* Màn hình khóa key truy cập */
+/* Màn hình đăng nhập sáng sủa, hiện đại */
 #lockScreen{
   position:fixed;inset:0;z-index:100;
-  background:var(--bg);color:var(--ink);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(13,139,125,.14), transparent 48%),
+    radial-gradient(circle at 85% 85%, rgba(56,163,151,.14), transparent 52%),
+    linear-gradient(160deg, #eef6f5 0%, #f6f9fb 52%, #e9f2f7 100%);
+  color:#17212b;
   display:flex;align-items:center;justify-content:center;
   padding:calc(18px + var(--sat)) 16px calc(18px + var(--sab));
   overflow-y:auto;
 }
 #lockScreen.unlocked{display:none!important}
 .lock-card{
-  width:100%;max-width:400px;
-  background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:24px 22px;box-shadow:0 18px 42px rgba(0,0,0,.18);
-  display:flex;flex-direction:column;gap:14px;
+  position:relative;
+  width:100%;max-width:410px;
+  background:#ffffff;
+  border:1px solid #d5e2ea;border-radius:18px;
+  padding:22px 20px 18px;
+  box-shadow:0 18px 44px rgba(23,33,43,.1);
+  display:flex;flex-direction:column;gap:13px;
 }
-.lock-hd{display:flex;align-items:center;gap:11px}
+.lock-hd{display:flex;align-items:center;gap:12px}
 .lock-badge{
-  width:38px;height:38px;border-radius:11px;
-  background:var(--ac-soft);color:var(--ac);border:1px solid var(--ac);
+  width:42px;height:42px;border-radius:12px;
+  background:#d9f1ee;color:#0d8b7d;border:1px solid #a8dcd6;
   display:grid;place-items:center;font-family:var(--mono);font-size:17px;font-weight:700;flex:none;
 }
-.lock-title{margin:0;font-size:18px;font-weight:700;line-height:1.3}
-.lock-sub{margin:2px 0 0;font-size:13px;color:var(--mute)}
-.lock-form{display:flex;flex-direction:column;gap:10px}
-.lock-input-wrap{position:relative;display:flex;align-items:center}
-#keyInput{
-  width:100%;padding:11px 44px 11px 13px;
-  border:1px solid var(--line);border-radius:11px;
-  background:var(--soft);font-family:var(--mono);font-size:14.5px;
-  letter-spacing:.03em;
+.lock-title{
+  margin:0;font-size:18px;font-weight:700;line-height:1.25;color:#17212b;
 }
-#keyInput:focus{border-color:var(--ac)}
+.lock-sub{margin:3px 0 0;font-size:12.5px;color:#5c6c80}
+.lock-form{display:flex;flex-direction:column;gap:10px}
+.game-field{display:flex;flex-direction:column;gap:4px}
+.game-lbl{font-size:12px;font-weight:600;color:#334354}
+.lock-input-wrap{position:relative;display:flex;align-items:center}
+#userInput,#keyInput{
+  width:100%;padding:10px 52px 10px 12px;
+  border:1px solid #cddae3;border-radius:10px;
+  background:#f4f8fa;color:#17212b;
+  font-family:var(--mono);font-size:14px;
+}
+#userInput{padding-right:12px}
+#userInput::placeholder,#keyInput::placeholder{color:#8a98a9}
+#userInput:focus,#keyInput:focus{
+  border-color:#0d8b7d;background:#ffffff;
+  box-shadow:0 0 0 3px rgba(13,139,125,.14);
+  outline:none;
+}
 #toggleKeyVis{
   position:absolute;right:6px;top:50%;transform:translateY(-50%);
-  background:transparent;border:0;color:var(--mute);padding:6px 8px;
-  font-size:12.5px;border-radius:7px;
+  background:#e6eff4;border:1px solid #c9d8e2;color:#233140;
+  padding:4px 8px;font-size:11.5px;font-weight:600;border-radius:7px;
 }
-#toggleKeyVis:hover{color:var(--ink);background:var(--card)}
+#toggleKeyVis:hover{background:#d9e7ef;border-color:#0d8b7d;color:#0d8b7d}
+.save-pw-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#f2f7f9;border:1px solid #dce7ee;
+  border-radius:10px;padding:8px 11px;font-size:12.5px;color:#273544;
+}
+.save-pw-check{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;margin:0}
+#savePwChk{width:16px;height:16px;accent-color:#0d8b7d;cursor:pointer}
+.save-days-tag{font-size:11.5px;color:#0d8b7d;font-weight:600;white-space:nowrap}
 .lock-err{
-  min-height:18px;font-size:12.5px;color:var(--danger);font-weight:500;
+  min-height:18px;font-size:12.5px;color:#c93c3c;font-weight:600;
 }
-.lock-submit{width:100%;padding:11px 14px;border-radius:11px;font-size:14.5px}
+.lock-submit{
+  width:100%;padding:11px 14px;border-radius:10px;font-size:14.5px;font-weight:600;
+  background:#0d8b7d;color:#ffffff;border:1px solid #0d8b7d;
+  box-shadow:0 6px 16px rgba(13,139,125,.22);
+}
+.lock-submit:hover{filter:brightness(1.06)}
 .lock-foot{
-  border-top:1px solid var(--line);padding-top:12px;
+  border-top:1px solid #e6eef3;padding-top:11px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  font-size:12px;color:var(--mute);
+  font-size:12px;color:#66758a;
 }
 .lock-link{
-  background:none;border:0;padding:0;color:var(--ac);font-size:12px;font-weight:600;
-  text-decoration:underline;text-underline-offset:2px;
+  background:#f1f6f9;border:1px solid #d5e2ea;border-radius:8px;
+  padding:5px 10px;color:#0d8b7d;font-size:12px;font-weight:600;
+  text-decoration:none;
 }
-.lock-link:hover{filter:brightness(1.1)}
+.lock-link:hover{background:#d9f1ee;border-color:#0d8b7d}
+#logoutBtn{
+  padding:6px 10px;font-size:12.5px;font-weight:600;
+  background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;
+}
+#logoutBtn:hover{border-color:var(--danger);color:var(--danger)}
 body.locked .app{visibility:hidden}
+
+
+.tools-row{display:flex;gap:8px;align-items:center}
+.tools-row #q{flex:1;min-width:0}
+.sort-switch{
+  flex:none;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 11px;border-radius:10px;border:1px solid var(--line);
+  background:var(--soft);color:var(--ink);font-size:12.5px;font-weight:600;
+  white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.sort-switch:hover{border-color:var(--ac)}
+.sort-switch[data-mode="newest"]{background:var(--ac-soft);border-color:var(--ac);color:var(--ac)}
+.sort-switch[data-mode="az"]{background:var(--soft);border-color:var(--ac);color:var(--ac)}
+.sort-switch[data-mode="oldest"]{background:var(--soft);border-color:var(--ac);color:var(--ink)}
+.sort-switch .sw-dot{
+  width:7px;height:7px;border-radius:99px;background:var(--mute);flex:none;
+}
+.sort-switch[data-mode="newest"] .sw-dot{background:var(--ac)}
+.sort-switch[data-mode="az"] .sw-dot{background:#2b7de9}
+.sort-switch[data-mode="oldest"] .sw-dot{background:#d98a1c}
 
 </style>
 </head>
@@ -290,23 +355,37 @@ body.locked .app{visibility:hidden}
 <div id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
   <div class="lock-card">
     <div class="lock-hd">
-      <div class="lock-badge" aria-hidden="true">&#128273;</div>
+      <div class="lock-badge" aria-hidden="true">&#128272;</div>
       <div>
-        <h1 class="lock-title" id="lockTitle">Nhập Key truy cập</h1>
-        <p class="lock-sub" id="lockSub">Kho tài liệu kỹ thuật được bảo vệ bằng Key</p>
+        <h1 class="lock-title" id="lockTitle">Đăng nhập tài khoản</h1>
+        <p class="lock-sub" id="lockSub">Nhập tài khoản và mật khẩu để truy cập kho tài liệu</p>
       </div>
     </div>
-    <form class="lock-form" id="lockForm" autocomplete="off">
-      <div class="lock-input-wrap">
-        <input type="password" id="keyInput" placeholder="Nhập Key..." required autofocus spellcheck="false" autocapitalize="off" autocorrect="off">
-        <button type="button" id="toggleKeyVis" aria-label="Hiện hoặc ẩn Key">Hiện</button>
+    <form class="lock-form" id="lockForm" autocomplete="on">
+      <div class="game-field" id="userField">
+        <label class="game-lbl" for="userInput">Tài khoản</label>
+        <input type="text" id="userInput" placeholder="Nhập tài khoản..." autocomplete="username" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+      <div class="game-field">
+        <label class="game-lbl" for="keyInput" id="keyLbl">Mật khẩu</label>
+        <div class="lock-input-wrap">
+          <input type="password" id="keyInput" placeholder="Nhập mật khẩu..." required autocomplete="current-password" spellcheck="false" autocapitalize="off" autocorrect="off">
+          <button type="button" id="toggleKeyVis" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
+        </div>
+      </div>
+      <div class="save-pw-row" id="savePwBox">
+        <label class="save-pw-check" for="savePwChk">
+          <input type="checkbox" id="savePwChk" checked>
+          <span>Lưu mật khẩu</span>
+        </label>
+        <span class="save-days-tag">Hiệu lực 7 ngày</span>
       </div>
       <div class="lock-err" id="lockErr" role="alert"></div>
-      <button type="submit" class="pri lock-submit" id="lockBtn">Mở khóa</button>
+      <button type="submit" class="pri lock-submit" id="lockBtn">Đăng nhập</button>
     </form>
     <div class="lock-foot">
-      <span id="lockHint">Nhập Key để mở khóa</span>
-      <button type="button" class="lock-link" id="resetKeyBtn">Đặt lại Key</button>
+      <span id="lockHint">Ghi nhớ đăng nhập trong 7 ngày</span>
+      <button type="button" class="lock-link" id="resetKeyBtn">Đổi mật khẩu</button>
     </div>
   </div>
 </div>
@@ -319,7 +398,13 @@ body.locked .app{visibility:hidden}
         <button class="logo" id="home"><i>&gt;_</i>Kho tài liệu kỹ thuật</button>
         <button class="pri" id="new">Ghi chú mới</button>
       </div>
-      <input id="q" type="search" placeholder="Tìm từ khóa (nhấn / để tìm nhanh)" autocomplete="off">
+      <div class="tools-row">
+        <input id="q" type="search" placeholder="Tìm từ khóa (nhấn / để tìm nhanh)" autocomplete="off">
+        <button type="button" class="sort-switch" id="sortBtn" data-mode="newest" aria-label="Đổi kiểu sắp xếp ghi chú" title="Bấm để chuyển kiểu sắp xếp">
+          <span class="sw-dot" aria-hidden="true"></span>
+          <span id="sortLabel">Mới nhất</span>
+        </button>
+      </div>
       <div class="chips" id="chips"></div>
     </div>
     <div class="meta">
@@ -336,6 +421,7 @@ body.locked .app{visibility:hidden}
       <span class="sp" id="mt">Tổng quan</span>
       <button id="imp">Nhập JSON</button>
       <button id="exp">Xuất JSON</button>
+      <button type="button" id="logoutBtn" title="Đăng xuất khỏi phiên hiện tại">Đăng xuất</button>
     </div>
     <div id="main"></div>
   </section>
@@ -365,7 +451,25 @@ body.locked .app{visibility:hidden}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var notes=[],cur=null,draft=null,isNew=false,mode='home',db=null,armed=false,tagF='',tt=null,listOpen=false;
+var notes=[],cur=null,draft=null,isNew=false,mode='home',db=null,armed=false,tagF='',tt=null,listOpen=false,sortMode='newest';
+var navStack=[];
+function isMobileView(){return window.matchMedia&&window.matchMedia('(max-width:760px)').matches}
+function snapshotNav(){
+  return {
+    mode:mode,
+    curId:cur?cur.id:null,
+    listOpen:listOpen,
+    scrollTop:$('main')?$('main').scrollTop:0
+  };
+}
+function pushNav(){
+  var snap=snapshotNav();
+  var top=navStack.length?navStack[navStack.length-1]:null;
+  if(!top||top.mode!==snap.mode||top.curId!==snap.curId||top.listOpen!==snap.listOpen){
+    navStack.push(snap);
+    if(navStack.length>40)navStack.shift();
+  }
+}
 var sheetNote=null,sheetArmed=false;
 
 /* ---- tiện ích cơ bản ---- */
@@ -385,9 +489,29 @@ function ensureOrder(){
 }
 function sortedNotes(){
   ensureOrder();
-  return notes.slice().sort(function(a,b){
-    if(a.order!==b.order)return a.order-b.order;
-    return b.updated-a.updated;
+  var list=notes.slice();
+  if(sortMode==='oldest'){
+    return list.sort(function(a,b){
+      var ca=a.created||a.updated||0,cb=b.created||b.updated||0;
+      if(ca!==cb)return ca-cb;
+      return (a.order||0)-(b.order||0);
+    });
+  }
+  if(sortMode==='az'){
+    return list.sort(function(a,b){
+      var ta=norm(a.title||''),tb=norm(b.title||'');
+      if(!ta&&!tb)return (b.created||b.updated||0)-(a.created||a.updated||0);
+      if(!ta)return 1;
+      if(!tb)return -1;
+      var cmp=ta.localeCompare(tb,'vi',{sensitivity:'base'});
+      if(cmp!==0)return cmp;
+      return (b.created||b.updated||0)-(a.created||a.updated||0);
+    });
+  }
+  return list.sort(function(a,b){
+    var na=a.created||a.updated||0,nb=b.created||b.updated||0;
+    if(nb!==na)return nb-na;
+    return (b.updated||0)-(a.updated||0);
   });
 }
 function reindexOrders(){
@@ -442,6 +566,99 @@ function find(text,t){
   var nb=Array.prototype.map.call(text,nch).join(''),i=-1,w='';
   for(var k=0;k<t.length&&i<0;k++){i=nb.indexOf(t[k]);w=t[k]}
   return i<0?null:{i:i,l:w.length};
+}
+function queryTokens(){
+  return norm($('q').value).split(/\s+/).filter(Boolean);
+}
+function hlAll(text,t){
+  if(!t||!t.length)return esc(text);
+  var nb=Array.prototype.map.call(text,nch).join('');
+  var ranges=[];
+  t.forEach(function(w){
+    if(!w)return;
+    var pos=0;
+    while(pos<=nb.length-w.length){
+      var idx=nb.indexOf(w,pos);
+      if(idx<0)break;
+      ranges.push([idx,idx+w.length]);
+      pos=idx+w.length;
+    }
+  });
+  if(!ranges.length)return esc(text);
+  ranges.sort(function(a,b){return a[0]-b[0]||b[1]-a[1]});
+  var merged=[ranges[0]];
+  for(var i=1;i<ranges.length;i++){
+    var prev=merged[merged.length-1],curR=ranges[i];
+    if(curR[0]<=prev[1])prev[1]=Math.max(prev[1],curR[1]);
+    else merged.push(curR);
+  }
+  var out='',last=0;
+  merged.forEach(function(r){
+    out+=esc(text.slice(last,r[0]))+'<mark>'+esc(text.slice(r[0],r[1]))+'</mark>';
+    last=r[1];
+  });
+  return out+esc(text.slice(last));
+}
+var hitIdx=0;
+function jumpHit(step){
+  var marks=$('main').querySelectorAll('mark');
+  if(!marks.length)return;
+  Array.prototype.forEach.call(marks,function(el){el.classList.remove('cur-hit')});
+  hitIdx=(hitIdx+step+marks.length)%marks.length;
+  var target=marks[hitIdx];
+  target.classList.add('cur-hit');
+  target.scrollIntoView({behavior:'smooth',block:'center'});
+  var cnt=$('hitCount');
+  if(cnt)cnt.textContent=(hitIdx+1)+'/'+marks.length;
+}
+function highlightDetail(container,t){
+  if(!container||!t||!t.length)return 0;
+  var walker=document.createTreeWalker(container,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(node){
+      if(!node.nodeValue||!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      var p=node.parentElement;
+      if(!p||p.closest('button,script,style,mark'))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var nodes=[],n;
+  while((n=walker.nextNode()))nodes.push(n);
+  var total=0;
+  nodes.forEach(function(textNode){
+    var text=textNode.nodeValue;
+    var nb=Array.prototype.map.call(text,nch).join('');
+    var ranges=[];
+    t.forEach(function(w){
+      if(!w)return;
+      var pos=0;
+      while(pos<=nb.length-w.length){
+        var idx=nb.indexOf(w,pos);
+        if(idx<0)break;
+        ranges.push([idx,idx+w.length]);
+        pos=idx+w.length;
+      }
+    });
+    if(!ranges.length)return;
+    ranges.sort(function(a,b){return a[0]-b[0]||b[1]-a[1]});
+    var merged=[ranges[0]];
+    for(var i=1;i<ranges.length;i++){
+      var prev=merged[merged.length-1],curR=ranges[i];
+      if(curR[0]<=prev[1])prev[1]=Math.max(prev[1],curR[1]);
+      else merged.push(curR);
+    }
+    var frag=document.createDocumentFragment(),last=0;
+    merged.forEach(function(r){
+      if(r[0]>last)frag.appendChild(document.createTextNode(text.slice(last,r[0])));
+      var mk=document.createElement('mark');
+      mk.textContent=text.slice(r[0],r[1]);
+      frag.appendChild(mk);
+      total++;
+      last=r[1];
+    });
+    if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));
+    textNode.parentNode.replaceChild(frag,textNode);
+  });
+  return total;
 }
 function hl(text,t){
   var f=find(text,t);
@@ -815,13 +1032,36 @@ function renderMain(){
       }).join(''):'<div class="empty">Chưa có ghi chú nào. Bấm Ghi chú mới để bắt đầu.</div>')+
       '<p class="hint" style="margin-top:22px">Dữ liệu lưu trong IndexedDB của trình duyệt này. Nhấn giữ ghi chú trong danh sách để sửa, xóa hoặc kéo sắp xếp. Dùng Xuất JSON để sao lưu.</p>';
   }else if(mode==='view'){
+    var qt=queryTokens();
     $('mt').textContent=cur.title||'Chưa đặt tên';
     m.innerHTML=
-      '<h1 class="vt">'+esc(cur.title||'Chưa đặt tên')+'</h1>'+
-      '<div class="vm">'+cur.tags.map(function(t){return '<span class="tag">#'+esc(t)+'</span>'}).join('')+'<span>Sửa lần cuối '+fmt(cur.updated)+'</span></div>'+
-      rich(cur.body)+imgsHTML(cur,false)+
+      '<div id="findBarSlot"></div>'+
+      '<h1 class="vt">'+hlAll(cur.title||'Chưa đặt tên',qt)+'</h1>'+
+      '<div class="vm">'+cur.tags.map(function(t){return '<span class="tag">#'+hlAll(t,qt)+'</span>'}).join('')+'<span>Sửa lần cuối '+fmt(cur.updated)+'</span></div>'+
+      '<div id="viewBody">'+rich(cur.body)+'</div>'+imgsHTML(cur,false)+
       '<div class="acts"><button class="pri" id="edit">Sửa</button><button class="dg" id="del">Xóa ghi chú</button></div>';
     armed=false;
+    if(qt.length){
+      highlightDetail($('viewBody'),qt);
+      var allMarks=m.querySelectorAll('mark');
+      if(allMarks.length){
+        hitIdx=0;
+        allMarks[0].classList.add('cur-hit');
+        $('findBarSlot').innerHTML=
+          '<div class="find-bar">'+
+            '<span>Từ khóa <b>"'+esc($('q').value.trim())+'"</b>: <strong id="hitCount">1/'+allMarks.length+'</strong> vị trí</span>'+
+            '<div class="find-bar-acts">'+
+              '<button type="button" id="prevHit" title="Vị trí trước">↑ Trước</button>'+
+              '<button type="button" id="nextHit" title="Vị trí tiếp theo">↓ Tiếp</button>'+
+            '</div>'+
+          '</div>';
+        setTimeout(function(){
+          if(allMarks[0]&&document.body.contains(allMarks[0])){
+            allMarks[0].scrollIntoView({behavior:'smooth',block:'center'});
+          }
+        },40);
+      }
+    }
   }else{
     $('mt').textContent=isNew?'Ghi chú mới':'Đang sửa';
     m.innerHTML=
@@ -884,12 +1124,14 @@ function commit(){
   putMany(notes);
 }
 function go(id){
+  pushNav();
   listOpen=false;commit();
   cur=notes.filter(function(n){return n.id===id})[0];
   mode=cur?'view':'home';
   render();
 }
 function newNote(){
+  pushNav();
   listOpen=false;commit();
   var minOrd=notes.reduce(function(a,n){return Math.min(a,typeof n.order==='number'?n.order:0)},0);
   draft={id:uid(),title:'',tags:[],body:'',images:[],order:minOrd-1,created:Date.now(),updated:Date.now()};
@@ -897,6 +1139,7 @@ function newNote(){
 }
 function startEditNote(target){
   if(!target)return;
+  pushNav();
   listOpen=false;
   cur=target;
   draft=JSON.parse(JSON.stringify(target));
@@ -980,10 +1223,46 @@ function importJSON(file){
 
 /* ---- sự kiện ---- */
 $('chips').onclick=function(e){var b=e.target.closest('.chip');if(b){tagF=tagF===b.dataset.tag?'':b.dataset.tag;renderSide()}};
-$('q').oninput=renderSide;
+$('q').oninput=function(){renderSide();if(mode==='view'&&cur)renderMain()};
+function updateSortSwitch(){
+  var btn=$('sortBtn'),lbl=$('sortLabel');
+  if(!btn||!lbl)return;
+  btn.setAttribute('data-mode',sortMode);
+  if(sortMode==='oldest'){
+    lbl.textContent='Cũ nhất';
+    btn.title='Đang xếp Cũ nhất · Bấm để chuyển sang A - Z';
+  }else if(sortMode==='az'){
+    lbl.textContent='A - Z';
+    btn.title='Đang xếp A - Z · Bấm để chuyển sang Mới nhất';
+  }else{
+    lbl.textContent='Mới nhất';
+    btn.title='Đang xếp Mới nhất · Bấm để chuyển sang Cũ nhất';
+  }
+}
+$('sortBtn').onclick=function(){
+  if(sortMode==='newest')sortMode='oldest';
+  else if(sortMode==='oldest')sortMode='az';
+  else sortMode='newest';
+  updateSortSwitch();
+  renderSide();
+};
+updateSortSwitch();
 $('new').onclick=newNote;
-$('home').onclick=function(){listOpen=false;commit();cur=null;mode='home';render()};
-$('back').onclick=function(){commit();listOpen=true;render()};
+$('home').onclick=function(){pushNav();listOpen=false;commit();cur=null;mode='home';render()};
+$('back').onclick=function(){
+  commit();
+  if(isMobileView()&&mode==='view'&&navStack.length){
+    var prev=navStack.pop();
+    mode=prev.mode||'home';
+    cur=prev.curId?notes.filter(function(n){return n.id===prev.curId})[0]||null:null;
+    listOpen=!!prev.listOpen;
+    render();
+    if(prev.scrollTop)$('main').scrollTop=prev.scrollTop;
+    return;
+  }
+  listOpen=true;
+  render();
+};
 $('new2').onclick=newNote;
 $('exp').onclick=exportJSON;
 $('imp').onclick=function(){$('jfile').click()};
@@ -1014,6 +1293,8 @@ $('sheetDel').onclick=function(){
 $('main').onclick=function(e){
   var t=e.target,id=t.closest&&t.closest('.rc');
   if(id){go(id.dataset.id);return}
+  if(t.id==='prevHit'){jumpHit(-1);return}
+  else if(t.id==='nextHit'){jumpHit(1);return}
   if(t.id==='edit')startEdit();
   else if(t.id==='del')del();
   else if(t.id==='done')done();
@@ -1049,16 +1330,24 @@ openDB().then(function(d){
 });
 })();
 
-/* ---- Khóa Key mở file với Key mặc định '5555' (có thể đổi key tùy chỉnh) ---- */
-(function initKeyGate(){
+/* ---- Đăng nhập tài khoản (mặc định: vihao1996 / 1234, lưu 7 ngày, có đăng xuất) ---- */
+(function initGameAuth(){
   var $=function(id){return document.getElementById(id)};
-  var DEFAULT_KEY='5555';
-  var CUSTOM_KEY_STORAGE='kho_tai_lieu_custom_key_v1';
-  var screen=$('lockScreen'),form=$('lockForm'),input=$('keyInput'),errEl=$('lockErr');
+  var DEFAULT_USER='vihao1996';
+  var DEFAULT_PASS='1234';
+  var CUSTOM_PASS_STORAGE='kho_tai_lieu_game_pass_v1';
+  var SAVED_CREDS_STORAGE='kho_tai_lieu_saved_creds_v1';
+  var SESSION_STORAGE='kho_tai_lieu_game_session_v1';
+  var SEVEN_DAYS_MS=7*24*60*60*1000;
+
+  var screen=$('lockScreen'),form=$('lockForm');
+  var userField=$('userField'),userInput=$('userInput');
+  var input=$('keyInput'),errEl=$('lockErr');
   var titleEl=$('lockTitle'),subEl=$('lockSub'),hintEl=$('lockHint'),btnEl=$('lockBtn');
-  var toggleVis=$('toggleKeyVis'),resetBtn=$('resetKeyBtn');
-  var modeState='unlock'; // 'unlock' | 'verify_old' | 'set_new'
-  var isUnlocked=false;
+  var toggleVis=$('toggleKeyVis'),resetBtn=$('resetKeyBtn'),savePwChk=$('savePwChk'),savePwBox=$('savePwBox');
+  var logoutBtn=$('logoutBtn');
+  var modeState='login'; // 'login' | 'verify_old' | 'set_new'
+  var isLoggedIn=false;
 
   function showMsg(msg){
     var el=$('toast');
@@ -1069,72 +1358,160 @@ openDB().then(function(d){
     el._t=setTimeout(function(){el.style.display='none'},2800);
   }
 
-  function getActiveKey(){
+  function getActivePass(){
     try{
-      var custom=localStorage.getItem(CUSTOM_KEY_STORAGE);
+      var custom=localStorage.getItem(CUSTOM_PASS_STORAGE);
       if(typeof custom==='string'&&custom.length>0)return custom;
     }catch(e){}
-    return DEFAULT_KEY;
+    return DEFAULT_PASS;
   }
 
-  function setCustomKey(newKey){
+  function setCustomPass(newPass){
     try{
-      if(newKey===DEFAULT_KEY){
-        localStorage.removeItem(CUSTOM_KEY_STORAGE);
+      if(newPass===DEFAULT_PASS){
+        localStorage.removeItem(CUSTOM_PASS_STORAGE);
       }else{
-        localStorage.setItem(CUSTOM_KEY_STORAGE,newKey);
+        localStorage.setItem(CUSTOM_PASS_STORAGE,newPass);
       }
     }catch(e){}
+  }
+
+  function saveRememberedCreds(user,pass){
+    try{
+      localStorage.setItem(SAVED_CREDS_STORAGE,JSON.stringify({
+        user:user,
+        pass:pass,
+        expiresAt:Date.now()+SEVEN_DAYS_MS
+      }));
+    }catch(e){}
+  }
+
+  function clearRememberedCreds(){
+    try{localStorage.removeItem(SAVED_CREDS_STORAGE)}catch(e){}
+  }
+
+  function getRememberedCreds(){
+    try{
+      var raw=localStorage.getItem(SAVED_CREDS_STORAGE);
+      if(!raw)return null;
+      var obj=JSON.parse(raw);
+      if(!obj||!obj.expiresAt||obj.expiresAt<=Date.now()){
+        localStorage.removeItem(SAVED_CREDS_STORAGE);
+        return null;
+      }
+      return obj;
+    }catch(e){return null}
+  }
+
+  function saveSession(user){
+    try{
+      localStorage.setItem(SESSION_STORAGE,JSON.stringify({
+        user:user||DEFAULT_USER,
+        expiresAt:Date.now()+SEVEN_DAYS_MS
+      }));
+    }catch(e){}
+  }
+
+  function clearSession(){
+    try{localStorage.removeItem(SESSION_STORAGE)}catch(e){}
+  }
+
+  function hasValidSession(){
+    try{
+      var raw=localStorage.getItem(SESSION_STORAGE);
+      if(!raw)return false;
+      var s=JSON.parse(raw);
+      if(s&&s.expiresAt&&s.expiresAt>Date.now())return true;
+      localStorage.removeItem(SESSION_STORAGE);
+    }catch(e){}
+    return false;
+  }
+
+  function fillSavedForm(){
+    var rem=getRememberedCreds();
+    if(rem){
+      userInput.value=rem.user||'';
+      input.value=rem.pass||'';
+      savePwChk.checked=true;
+    }else{
+      userInput.value='';
+      input.value='';
+    }
   }
 
   function setMode(nextMode){
     modeState=nextMode;
     errEl.textContent='';
-    input.value='';
     if(nextMode==='verify_old'){
-      titleEl.textContent='Xác nhận Key hiện tại';
-      subEl.textContent='Nhập Key hiện tại để đặt Key mới';
-      hintEl.textContent='Hoặc bấm Hủy để quay lại mở khóa';
+      userField.style.display='none';
+      userInput.required=false;
+      savePwBox.style.display='none';
+      titleEl.textContent='Xác nhận mật khẩu hiện tại';
+      subEl.textContent='Nhập mật khẩu hiện tại để đặt mật khẩu mới';
+      hintEl.textContent='Hoặc bấm Hủy để quay lại đăng nhập';
       btnEl.textContent='Xác nhận';
+      input.value='';
+      input.placeholder='Nhập mật khẩu hiện tại...';
       resetBtn.textContent='Hủy';
       resetBtn.style.display='inline';
+      setTimeout(function(){input.focus()},30);
     }else if(nextMode==='set_new'){
-      titleEl.textContent='Đặt Key mới';
-      subEl.textContent='Nhập Key mới bạn muốn dùng (tối thiểu 1 ký tự)';
-      hintEl.textContent='Tự đặt Key mới bạn muốn ghi nhớ';
-      btnEl.textContent='Lưu Key mới';
+      userField.style.display='none';
+      userInput.required=false;
+      savePwBox.style.display='none';
+      titleEl.textContent='Đặt mật khẩu mới';
+      subEl.textContent='Nhập mật khẩu mới bạn muốn dùng';
+      hintEl.textContent='Mật khẩu mới sẽ áp dụng cho tài khoản đăng nhập';
+      btnEl.textContent='Lưu mật khẩu mới';
+      input.value='';
+      input.placeholder='Nhập mật khẩu mới...';
       resetBtn.textContent='Hủy';
       resetBtn.style.display='inline';
+      setTimeout(function(){input.focus()},30);
     }else{
-      titleEl.textContent='Nhập Key truy cập';
-      subEl.textContent='Kho tài liệu kỹ thuật được bảo vệ bằng Key';
-      hintEl.textContent='Nhập Key để mở khóa';
-      btnEl.textContent='Mở khóa';
-      resetBtn.textContent='Đổi Key';
+      userField.style.display='flex';
+      userInput.required=true;
+      savePwBox.style.display='flex';
+      titleEl.textContent='Đăng nhập tài khoản';
+      subEl.textContent='Nhập tài khoản và mật khẩu để vào kho tài liệu';
+      hintEl.textContent='Lưu mật khẩu có hiệu lực 7 ngày';
+      btnEl.textContent='Đăng nhập';
+      input.placeholder='Nhập mật khẩu...';
+      resetBtn.textContent='Đổi mật khẩu';
       resetBtn.style.display='inline';
+      fillSavedForm();
+      setTimeout(function(){
+        if(!userInput.value)userInput.focus();
+        else input.focus();
+      },30);
     }
-    setTimeout(function(){input.focus()},30);
   }
 
-  function unlockApp(){
-    isUnlocked=true;
+  function enterPortal(user,shouldSavePw,shouldSaveSession){
+    isLoggedIn=true;
+    var acct=user||DEFAULT_USER;
+    if(shouldSaveSession!==false)saveSession(acct);
+    if(shouldSavePw){
+      saveRememberedCreds(acct,getActivePass());
+    }
     document.body.classList.remove('locked');
     if(screen){
       screen.classList.add('unlocked');
       screen.style.display='none';
     }
     errEl.textContent='';
-    input.value='';
   }
 
-  function lockApp(){
-    isUnlocked=false;
+  function logoutPortal(){
+    isLoggedIn=false;
+    clearSession();
     document.body.classList.add('locked');
     if(screen){
       screen.classList.remove('unlocked');
       screen.style.display='flex';
     }
-    setMode('unlock');
+    setMode('login');
+    showMsg('Đã đăng xuất tài khoản');
   }
 
   toggleVis.onclick=function(){
@@ -1145,55 +1522,78 @@ openDB().then(function(d){
   };
 
   resetBtn.onclick=function(){
-    if(modeState==='unlock'){
+    if(modeState==='login'){
       setMode('verify_old');
     }else if(modeState==='verify_old'){
-      setMode('unlock');
+      setMode('login');
     }else if(modeState==='set_new'){
-      setMode('unlock');
-      showMsg('Đã hủy đổi Key');
+      setMode('login');
+      showMsg('Đã hủy đổi mật khẩu');
     }
   };
 
+  if(logoutBtn){
+    logoutBtn.onclick=function(){
+      logoutPortal();
+    };
+  }
+
   form.onsubmit=function(e){
     e.preventDefault();
-    var val=input.value;
+    var pwVal=input.value;
 
-    if(modeState==='unlock'){
-      if(val!==getActiveKey()){
-        errEl.textContent='Key không đúng, vui lòng thử lại.';
-        input.select();
+    if(modeState==='login'){
+      var uVal=userInput.value.trim();
+      if(uVal!==DEFAULT_USER||pwVal!==getActivePass()){
+        errEl.textContent='Tài khoản hoặc mật khẩu không đúng.';
+        if(uVal!==DEFAULT_USER)userInput.select();
+        else input.select();
         return;
       }
-      unlockApp();
+      if(savePwChk.checked){
+        saveRememberedCreds(uVal,pwVal);
+      }else{
+        clearRememberedCreds();
+      }
+      enterPortal(uVal,savePwChk.checked,true);
+      showMsg(savePwChk.checked?'Đăng nhập thành công — đã lưu mật khẩu 7 ngày':'Đăng nhập thành công');
       return;
     }
 
     if(modeState==='verify_old'){
-      if(val!==getActiveKey()){
-        errEl.textContent='Key hiện tại không đúng.';
+      if(pwVal!==getActivePass()){
+        errEl.textContent='Mật khẩu hiện tại không đúng.';
         input.select();
         return;
       }
       setMode('set_new');
-      showMsg('Đã xác nhận — hãy nhập Key mới');
+      showMsg('Đã xác nhận — hãy nhập mật khẩu mới');
       return;
     }
 
     if(modeState==='set_new'){
-      var nextKey=val.trim()?val.trim():DEFAULT_KEY;
-      setCustomKey(nextKey);
-      setMode('unlock');
-      showMsg('Đã cập nhật Key mới');
+      var nextPass=pwVal.trim()?pwVal.trim():DEFAULT_PASS;
+      setCustomPass(nextPass);
+      var rem=getRememberedCreds();
+      if(rem||savePwChk.checked){
+        saveRememberedCreds((rem&&rem.user)||DEFAULT_USER,nextPass);
+      }
+      setMode('login');
+      showMsg('Đã cập nhật mật khẩu mới');
     }
   };
 
-  /* Khóa lại khi tải lại hoặc đóng hẳn trang */
-  window.addEventListener('pagehide',function(e){
-    if(e.persisted)lockApp();
-  });
-
-  lockApp();
+  if(hasValidSession()){
+    var remSession=getRememberedCreds();
+    enterPortal((remSession&&remSession.user)||DEFAULT_USER,!!remSession,false);
+  }else{
+    document.body.classList.add('locked');
+    if(screen){
+      screen.classList.remove('unlocked');
+      screen.style.display='flex';
+    }
+    setMode('login');
+  }
 })();
 
 </script>
